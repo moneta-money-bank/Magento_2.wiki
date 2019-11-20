@@ -1,4 +1,4 @@
-# Introdution
+# Introduction
 This manual is for the installation, configuration and the use of the payment module for Magento 2.x and
 Moneta Payments. Before installing ensure sure you have the required details for setup.
 
