@@ -8,59 +8,79 @@ You will need:
 * Moneta Payments payment plugin
 * Login details to your server
 * Magento administrator login details
-* Access to SSH on your server
+* We also recommend before getting started you take a full backup of your website.
 
-We also recommend before getting started you take a full backup of your website.
 System requirements:
 * Magento version 2.x
-* PHP version 5.5+
-* The Cron Job needs to be set up correctly, otherwise the module cannot be installed. Information can be found
-here: http://devdocs.magento.com/guides/v2.0/config-guide/cli/config-cli-subcommands-cron.html
-# Installation via SSH Only
-1. Take a backup of your website first
-2. Download and unzip the module (ideally to your desktop)
-3. Open your file manager to view your server (ideally using a program like WinSCP) and go to the root of your Magento installation and open the app directory.
-4. If it does not already exist create a new directory called "code" within the app directory.
-5. Upload the directory "Net" located within /module-Net_Intelligent/module-Net_Intelligent/app/code/ from your desktop to the code directory on the server. Make sure that the
-files are owned by the same linux user as your Magento installation. Upload the directory intelligentpayments from the module-Net_Intelligentpayment\vendor\ directory from
-your desktop to the server into the directory vendor in your Magento root.
-6. Open SSH connection (you can use putty for this and you may need assistance from a web developer) and locate the root of your Magento installation, then run each of the
-following commands, waiting for each command to complete fully before running the next:
-php -dmemory_limit=5G bin/magento module:status (to check if available or not)
-php -dmemory_limit=5G bin/magento module:enable --clear-static-content IntelligentPayments_PaymentGateway
-php -dmemory_limit=6G bin/magento setup:upgrade
-php -dmemory_limit=6G bin/magento setup:di:compile
-php -dmemory_limit=6G bin/magento setup:static-content:deploy
-php -dmemory_limit=6G bin/magento -f setup:static-content:deploy
-Other commands to note in case after the above don’t work:
-php -dmemory_limit=6G bin/magento deploy:mode:set developer
-php -dmemory_limit=6G bin/magento cache:flush
-php -dmemory_limit=6G bin/magento -f setup:static-content:deploy en_GB
-6. Login to your Magento backend to check installation is successful go to stores > settings > configuration > sales > payment methods and look for Moneta, if you see it then installation was successful if not continue with the rest of the steps below.
-7. Login to your Magento backend and go to system > web setup wizard > module manager and look for the Moneta module and enable it.
-8. You may also need to flush your cache now also, this can be done in system > cache management and click the flush cache button.
-9. You may also need to re-index your data now also, this can be done in system > index management and select all values by pressing select all button and then submit the changes
-with submit button on the right.
-10. To check installation is successful go to stores > settings > configuration > sales > payment methods and look for Moneta, if you see it then installation was successful.
+
+# Installation
+1.	Download the extension.
+2.	Upload the “app” folder to the root directory of your store using FTP/SSH.
+3.	Enable the extension and clear the static view files.
+bin/magento module:enable Moneta_Payment --clear-static-content
+4.	Register the extension and initiate the database migrations.
+bin/magento setup:upgrade
+5.	Recompile the Magento project.
+bin/magento setup:di:compile
+6.	Clear the Magento store’s cache.
+bin/magento cache:flush
+
 # Configuration
-1. Once installed and you are logged into the Magento backend go to stores > settings > configuration > sales > payment methods > Moneta.
-2. You will see the form fields above which must be populated. At the end of the document we have included the relevant test details for you. Please enter them here and click save. It is now installed, and you can begin testing.
-3. Once finished click Save Config. We also recommend at this point you clear Magento cache, browser cache and also reindex the data one more time. You can now carry out some
-test transactions.
-4. When an order/payment is received go to sales => orders and click on an order. To tell payment has been received the order should show under notes for this Order the text
-Captured amount of €x.xx online. Transaction ID: "xxxxxxxxx" and you should also see an invoice marked as paid under invoices. You should also check the IPG back office.
+1. Next go to STORES > Configuration > Sales > Payment Methods.
+![image](https://user-images.githubusercontent.com/20408449/69419073-bb87cb80-0d13-11ea-8100-7a85c3330c95.png)
+2. Scroll to Moneta settings and you will see the following form fields which must be populated. Please enter them here and click save. It is now installed, and you can begin testing.
+
+![image](https://user-images.githubusercontent.com/20408449/69419235-f8ec5900-0d13-11ea-9c7c-9c8fee8cc964.png)
+
+3. Once finished click save config. We also recommend at this point you clear the Magento cache.
+4. When you receive an order you can check if payment was collected by going to sales => orders => View. You should also check to see the transaction in the Moneta back office.
 
 # Clearing Magento cache
 1. Go to System > Cache Management
-2. Select all blocks by pressing Select All button and press Submit button
-3. Magento has additional tools to clear different caches, we suggest you also flush Magento Cache (button top right) which clears files from Magento installation var/cache directory which
-Magento installation created itself.
 
-Re-indexing Magento data
-1. Go to System -> Index Management
-2. Select all values by pressing Select All button and then submit the changes with Submit button on the right.
+![image](https://user-images.githubusercontent.com/20408449/69419575-a3647c00-0d14-11ea-91ad-0533073e43a7.png)
+
+2. Select all blocks by pressing Select All button and press Submit button
+
+![image](https://user-images.githubusercontent.com/20408449/69419663-cd1da300-0d14-11ea-89aa-c7fa8edc5e07.png)
+
+# Captures
+For authorized transactions you can create capture directly to IPG back office from Magento. To do this open an order and click on Invoice button at the top right side. 
+
+![image](https://user-images.githubusercontent.com/20408449/69419748-01915f00-0d15-11ea-9a9e-f6c76ba1871c.png)
+
+Once on the Invoice page, scroll down to the bottom, choose Capture Online dropdown menu and click on Submit Invoice button.
+
+![image](https://user-images.githubusercontent.com/20408449/69419808-2c7bb300-0d15-11ea-8803-bd99109f1e31.png)
+
+# Void
+For authorized transactions you can void directly to IPG back office from Magento. To do this open an order and click on Void or Cancel button at the top right side. 
+
+![image](https://user-images.githubusercontent.com/20408449/69419930-80869780-0d15-11ea-87a5-62f4492155d2.png)
 
 # Refunds
-For paid transactions you can create refunds and send them automatically to Moneta back office from Magento. To do this open an order and click on Invoices > click on the relevant
-invoice and click credit memo highlighted in yellow below.
-Once page has reloaded scroll to the bottom and click the refund button (not the refund offline) and you will see a confirmation of refund, please verify this later in the back office.
+For paid transactions you can create refunds and send them automatically to Moneta back office from Magento. To do this open the invoice of the captured order.
+
+![image](https://user-images.githubusercontent.com/20408449/69420040-c0e61580-0d15-11ea-90bb-7be2b1fea064.png)
+
+Then click on Credit Memo on the TOP RIGHT side menu.
+
+![image](https://user-images.githubusercontent.com/20408449/69420100-ec690000-0d15-11ea-989e-bee362db6f5f.png)
+
+Once on the credit memo screen click refund and you should get a message telling you the refund was successful, please verify this later in the back office.
+
+![image](https://user-images.githubusercontent.com/20408449/69420202-21755280-0d16-11ea-89b7-acf81298ac5b.png)
+
+## Security
+Do I need to use SSL/TLS on my payment pages?
+
+Yes, for a couple of reasons:
+
+* It's more secure. In particular, it significantly reduces your risk of being exposed to a man-in-the-middle attack.
+* Users correctly feel more comfortable sharing their payment information on pages visibly served over HTTPS. Your conversion rate is likely to be higher if your pages are served over SSL/TLS, too.
+
+What if I don't want to set up SSL/TLS yet?
+* You can test your page--but not live transactions--before installing your SSL/TLS certificate. You don't need to enable HTTPS until you're ready to go live.
+* To test live transactions without your own SSL/TLS certificate, you could host your site with a provider that provides a secure subdomain.
+
+
